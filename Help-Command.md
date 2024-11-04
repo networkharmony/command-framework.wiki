@@ -28,3 +28,10 @@ fun Instructor.sub(
 Exemplo gerado usando `extraInfo`:
 
 ![image](https://github.com/user-attachments/assets/291ff77a-dcd9-4901-bd8c-9bf8f8599099)
+
+### Mostrando o comando de ajuda
+Para mostrar o comando de ajuda basta usar um desses 3 nomes após o comando:
+
+1. `/example help`
+2. `/example ajuda`
+3. `/example ?`
