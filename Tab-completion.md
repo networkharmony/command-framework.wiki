@@ -53,6 +53,26 @@ ComplexCommand("example") {
 }
 ```
 
+***
+
+Caso deseje uma opção mais relacionada a objetos, você pode estender a interface `Completer`:
+```kt
+class Value(val name: String)
+
+val registry = listOf(Value("hello"), Value("world"))
+
+object ValueCompleter : Completer {
+  override fun suggest(context: Context, lastWord: String): List<String> {
+    return tabComplete(lastWord, registry) { it.name }
+  }
+}
+
+ComplexCommand("example", completer = ValueCompleter) {
+  performs {
+    msg("hello!")
+  }
+}
+```
 
 
 
