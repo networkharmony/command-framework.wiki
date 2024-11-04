@@ -1,0 +1,49 @@
+Os executores de comandos `(adicionados na versão 1.1.0)` é uma simples interface com apenas 2 métodos:
+
+```kt
+fun interface Executor {
+  fun execute(context: Context)
+  fun merge(other: Executor): Executor
+}
+```
+
+- `execute`: executa o comportamento do comando
+- `merge`: junta dois executors diferentes em um só.
+
+Os executores de comandos foram feitos para simplificar a execução do comando em si, você provavelmente nunca terá necessidade de estender por si só essa interface, já que há outras funções mais práticas que já criam um `Executor` para o comando:
+
+## Criação de executors:
+A função mais básica para a criação de um Executor é pela função `(dentro de um comando complexo)`:
+```kt
+fun performs(action: Context.() -> Unit)
+```
+
+### Exemplo:
+```kt
+ComplexCommand("example") {
+  performs {
+    msg("hello world!")
+  }
+}
+```
+
+## Criação de executors assíncronos:
+Há outra função muito similar para a criação de um Executor, porém executado de forma assíncrona usando uma coroutine única:
+```kt
+fun performsAsync(action: suspend Context.() -> Unit)
+```
+
+### Exemplo:
+```kt
+ComplexCommand("example") {
+  performsAsync {
+    msg("hello")
+    delay(1000)
+    msg("world!")
+  }
+}
+```
+
+
+
+
