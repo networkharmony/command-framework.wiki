@@ -44,6 +44,16 @@ ComplexCommand("example") {
 }
 ```
 
+```kt
+ComplexCommand("example") {
+  sub("test") {
+    // synchronous sub-command
+  }
 
+  subAsync("test2") {
+    // asynchronous sub-command
+  }
+}
+```
 
 
