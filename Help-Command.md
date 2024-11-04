@@ -35,3 +35,15 @@ Para mostrar o comando de ajuda basta usar um desses 3 nomes após o comando:
 1. `/example help`
 2. `/example ajuda`
 3. `/example ?`
+
+
+***
+
+Você ainda pode enviar o comando de ajuda diretamente para o executor do comando chamando a função:
+```kt
+// para jogadores (apenas útil para enviar as informações extras)
+sendHelpToPlayer(player: Player)
+
+// para console, mas também para jogadores, caso não seja necessário enviar as informações extras do comando.
+sendHelpToConsole(sender: CommandSender)
+```
