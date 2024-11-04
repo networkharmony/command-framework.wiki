@@ -38,7 +38,7 @@ fun performsAsync(action: suspend Context.() -> Unit)
 ComplexCommand("example") {
   performsAsync {
     msg("hello")
-    delay(1000)
+    delay(1000) // aguarda 1 segundo
     msg("world!")
   }
 }
