@@ -31,7 +31,7 @@ fun <T> suggests(entries: Collection<T>, sort: Boolean = true, suggestions: (T) 
 ```
 
 ### Exemplos:
-````kt
+```kt
 ComplexCommand("example") {
   suggests("first", "second", "third", "fourth")
   performs {
@@ -40,7 +40,7 @@ ComplexCommand("example") {
 }
 ```
 
-````kt
+```kt
 class Value(val name: String)
   
 val registry = listOf(Value("hello"), Value("world"))
