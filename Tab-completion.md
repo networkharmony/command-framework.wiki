@@ -74,5 +74,16 @@ ComplexCommand("example", completer = ValueCompleter) {
 }
 ```
 
+### Juntando Completers
+Você pode juntar um `Completer` com outro usando:
 
+```kt
+ComplexCommand("example", completer = ValueCompleter merge PlayerCompleter) {
+  performs {
+    msg("hello!")
+  }
+}
+```
+
+Isso fará com que ambos valores do registro sejam sugeridos quanto os jogadores online atualmente.
 
