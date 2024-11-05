@@ -6,8 +6,8 @@ repositories {
 }
 
 dependencies {
-  implementation("com.github.networkharmony:command-framework:1.1.0")
+  implementation("com.github.networkharmony:command-framework:1.2.0")
 }
 ```
 
-So it is. All you need!
+So it is all you need!
