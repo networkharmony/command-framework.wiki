@@ -9,7 +9,7 @@ Sub-comandos suportam 2 parâmetros adicionais para sua amostra no comando de aj
 
 ```kt
 fun Instructor.sub(
-  name: String,
+   name: String,
   sender: Sender = Sender.ALL,
   permission: String? = null,
   usage: String? = null,
@@ -18,6 +18,8 @@ fun Instructor.sub(
   extraInfo: Boolean = true,
   completer: Completer? = null,
   helpPermission: String? = null,
+  exceptionHandler: CommandExceptionHandler? = null,
+  cooldown: Duration? = null,
   action: Context.() -> Unit,
 ): ChildrenInstructor
 ```
