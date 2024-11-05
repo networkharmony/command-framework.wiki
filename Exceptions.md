@@ -43,3 +43,23 @@ Command("example") {
   msg("A chave é $key")
 }
 ```
+
+### Capturando exceções
+A partir da versão 1.2.0 foi adicionado `CommandHandlerException` que captura as exceções lançadas durante a execução de algum comando
+
+```kt
+fun interface CommandExceptionHandler {
+  fun handle(exception: Exception, command: Instructor, context: Context)
+  infix fun merge(other: CommandExceptionHandler): CommandExceptionHandler
+}
+```
+
+Por padrão há apenas 2 tipos pré definidos:
+
+1. `DefaultExceptionHandler`: Comportamento padrão, definido como o principal
+2. `IgnoreExceptionHandler`: Ignora todas as exceções lançadas na execução
+
+
+
+
+
