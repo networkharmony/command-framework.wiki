@@ -67,6 +67,8 @@ fun Command(
   max: Int = -1,
   completer: Completer? = null,
   helpPermission: String? = null,
+  exceptionHandler: CommandExceptionHandler? = null,
+  cooldown: Duration? = null,
   action: Context.() -> Unit,
 ): Instructor
 ```
@@ -78,6 +80,8 @@ fun Command(
 - `max`: a quantidade máxima de argumentos que o comando aceita. Um número negativo para definir como ilimitado.
 - `completer`: a implementação básica de sugestões ao o executor pressionar tab.
 - `helpPermission`: é a permissão básica para o jogador ter acesso aos comandos de ajuda gerados automaticamente pelo comando.
+- `exceptionHandler`: é o handler de captura de exceções lançadas na execução de algum comando.
+- `cooldown`: o tempo de espera para a execução de um comando, null para desativar o cooldown
 - `action`: o ponto principal para a execução do comando.
 
 #### Os mesmos parâmetros se aplicam á comandos complexos e sub-comandos.
